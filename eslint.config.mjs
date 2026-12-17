@@ -22,7 +22,7 @@ const eslintConfig = [
         },
       ],
       // These React Compiler rules currently flag supported patterns inherited from the official
-      // Payload website template. Keep the standard hooks rules enabled while those examples catch up.
+      // Konnect Data Networks. Keep the standard hooks rules enabled while those examples catch up.
       'react-hooks/purity': 'off',
       'react-hooks/refs': 'off',
       'react-hooks/set-state-in-effect': 'off',

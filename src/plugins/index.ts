@@ -14,7 +14,7 @@ import { searchFields } from '@/search/fieldOverrides'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Payload Website Template` : 'Payload Website Template'
+  return doc?.title ? `${doc.title} | Konnect Data Networks` : 'Konnect Data Networks'
 }
 
 const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
@@ -116,7 +116,6 @@ export const plugins: Plugin[] = [
       },
     },
   }),
-
 ]
 
 // Payload 4 storage adapters go on `config.storage`, not `plugins`.

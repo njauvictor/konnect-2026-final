@@ -13,7 +13,7 @@ import './index.css'
 
 type ContentItem = {
   collection: 'pages' | 'posts'
-  id: string
+  id: number
   imageAlt?: string
   imageURL?: string
   publishedAt?: null | string
@@ -31,7 +31,7 @@ const formatDate = (date: string, locale?: null | string) =>
 
 const hasMissingSEO = (doc: Page | Post) => !doc.meta?.title || !doc.meta?.description
 
-const getMedia = (value: Media | null | string | undefined) =>
+const getMedia = (value: Media | number | null | string | undefined) =>
   value && typeof value === 'object' ? value : undefined
 
 const toContentItem = (collection: ContentItem['collection'], doc: Page | Post): ContentItem => {

@@ -38,7 +38,7 @@ export function stageOf(post: Post): Stage {
   return post._status === 'published' ? 'ready' : 'draft'
 }
 
-function Editor({ id, refresh }: { id: string; refresh: () => Promise<boolean> }) {
+function Editor({ id, refresh }: { id: Post['id']; refresh: () => Promise<boolean> }) {
   const [Drawer, , { openDrawer, drawerSlug }] = useDocumentDrawer({ collectionSlug: 'posts', id })
   const { modalState } = useModal()
   const isOpen = !!modalState[drawerSlug]?.isOpen
@@ -82,16 +82,16 @@ export function PostsKanbanClient() {
   ).toString()
   const sourceSort = params.get('sort') || '-updatedAt'
   const [posts, setPosts] = useState<Post[]>([])
-  const [liveIDs, setLiveIDs] = useState(new Set<string>())
+  const [liveIDs, setLiveIDs] = useState(new Set<Post['id']>())
   const [stale, setStale] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [search, setSearch] = useState(params.get('search') ?? params.get('boardSearch') ?? '')
   const [author, setAuthor] = useState(params.get('boardAuthor') ?? '')
-  const [selected, setSelected] = useState<{ id: string; key: number }>()
-  const [moving, setMoving] = useState<string>()
-  const cardButtons = useRef(new Map<string, HTMLButtonElement>())
+  const [selected, setSelected] = useState<{ id: Post['id']; key: number }>()
+  const [moving, setMoving] = useState<Post['id']>()
+  const cardButtons = useRef(new Map<Post['id'], HTMLButtonElement>())
   const busy = useRef(false)
   const generation = useRef(0)
   const canUpdate = !!permissions?.collections?.posts?.update
@@ -127,7 +127,7 @@ export function PostsKanbanClient() {
         page++
       }
       // A latest draft does not tell us whether a published document is still live.
-      const publishedIDs = new Set<string>()
+      const publishedIDs = new Set<Post['id']>()
       page = 1
       hasNextPage = true
       while (hasNextPage) {
@@ -171,7 +171,7 @@ export function PostsKanbanClient() {
     }
   }, [refresh])
 
-  async function move(id: string, stage: Stage) {
+  async function move(id: Post['id'], stage: Stage) {
     const post = posts.find((item) => item.id === id)
     if (!post || !canUpdate || busy.current || loading || stale || stageOf(post) === stage) return
     busy.current = true
@@ -181,12 +181,15 @@ export function PostsKanbanClient() {
     try {
       // Save only editorial progress to the latest draft, preserving any live version.
       // The REST API retains field access, validation, hooks and document locks.
-      const response = await fetch(`${api}/posts/${encodeURIComponent(id)}?depth=1&draft=true`, {
-        method: 'PATCH',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ editorialStage: stage }),
-      })
+      const response = await fetch(
+        `${api}/posts/${encodeURIComponent(String(id))}?depth=1&draft=true`,
+        {
+          method: 'PATCH',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ editorialStage: stage }),
+        },
+      )
       if (!response.ok) {
         const result = await response.json().catch(() => ({}))
         throw new Error(
@@ -256,19 +259,24 @@ export function PostsKanbanClient() {
   const authors = new Map<string, string>()
   for (const post of posts) {
     for (const item of post.populatedAuthors || []) {
-      if (item.id) authors.set(item.id, item.name || 'Unnamed author')
+      if (item.id) authors.set(String(item.id), item.name || 'Unnamed author')
     }
     for (const item of post.authors || []) {
       const id = typeof item === 'object' ? item.id : item
-      if (!authors.has(id))
-        authors.set(id, typeof item === 'object' ? item.name || 'Unnamed author' : 'Unknown author')
+      if (!authors.has(String(id)))
+        authors.set(
+          String(id),
+          typeof item === 'object' ? item.name || 'Unnamed author' : 'Unknown author',
+        )
     }
   }
   const visible = posts.filter(
     (post) =>
       post.title.toLowerCase().includes(search.trim().toLowerCase()) &&
       (!author ||
-        post.authors?.some((item) => (typeof item === 'object' ? item.id : item) === author)),
+        post.authors?.some(
+          (item) => String(typeof item === 'object' ? item.id : item) === author,
+        )),
   )
 
   return (
@@ -379,7 +387,7 @@ export function PostsKanbanClient() {
               }}
               onDrop={(event) => {
                 event.preventDefault()
-                void move(event.dataTransfer.getData('application/x-post-id'), column.value)
+                void move(Number(event.dataTransfer.getData('application/x-post-id')), column.value)
               }}
             >
               <h2 id={`column-${column.value}`}>
@@ -401,7 +409,7 @@ export function PostsKanbanClient() {
                     draggable={canUpdate && !moving && !loading && !stale}
                     aria-busy={moving === post.id}
                     onDragStart={(event) => {
-                      event.dataTransfer.setData('application/x-post-id', post.id)
+                      event.dataTransfer.setData('application/x-post-id', String(post.id))
                       event.dataTransfer.effectAllowed = 'move'
                     }}
                   >
@@ -426,7 +434,9 @@ export function PostsKanbanClient() {
                         <strong>{post.title || 'Untitled post'}</strong>
                         <span className="posts-kanban__author-name">
                           {post.authors
-                            ?.map((item) => authors.get(typeof item === 'object' ? item.id : item))
+                            ?.map((item) =>
+                              authors.get(String(typeof item === 'object' ? item.id : item)),
+                            )
                             .filter(Boolean)
                             .join(', ') || 'Unassigned'}
                         </span>
