@@ -1,0 +1,165 @@
+/*
+ * PROJECT-SPECIFIC PAYLOAD ADMIN STYLING
+ * --------------------------------------
+ * Payload v4 components consume semantic variables, so this project can change the entire Admin
+ * UI without targeting each component's implementation classes.
+ *
+ * This is a project-owned Admin treatment—not an installable theme or runtime theme selector.
+ * Palette: Konnect Data Networks — navy #193354, cyan #4DC1DF, lime #9CCE1B.
+ */
+
+/* 1. Comfortable density */
+html {
+  --text-body-small-font-size: 0.75rem;
+  --text-body-small-line-height: 1rem;
+  --text-body-small-strong-font-size: 0.75rem;
+  --text-body-small-strong-line-height: 1rem;
+  --text-body-medium-font-size: 0.875rem;
+  --text-body-medium-line-height: 1.25rem;
+  --text-body-medium-strong-font-size: 0.875rem;
+  --text-body-medium-strong-line-height: 1.25rem;
+  --text-body-large-font-size: 1rem;
+  --text-body-large-line-height: 1.5rem;
+  --text-body-large-strong-font-size: 1rem;
+  --text-body-large-strong-line-height: 1.5rem;
+  --text-heading-small-font-size: 1rem;
+  --text-heading-small-line-height: 1.5rem;
+  --text-heading-medium-font-size: 1.125rem;
+  --text-heading-medium-line-height: 1.625rem;
+  --text-heading-large-font-size: 2rem;
+  --text-heading-large-line-height: 2.5rem;
+  --field-min-height-medium: 2.5rem;
+  --field-min-height-large: 2.75rem;
+  --field-padding-inline: 0.875rem;
+  --button-height: 2.5rem;
+  --control-height: 2.5rem;
+}
+
+/* 2. Typography, shape, and brand palette */
+html {
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --field-border-radius: 0.75rem;
+  --button-radius: 999px;
+  --popup-radius: 1rem;
+  --popup-item-radius: 0.5rem;
+
+  /* Konnect navy → cyan ramp */
+  --ramp-blue-200: #e4eef6;
+  --ramp-blue-300: #c8dcee;
+  --ramp-blue-400: #9cc3dd;
+  --ramp-blue-500: #4dc1df;
+  --ramp-blue-600: #35b4d6;
+  --ramp-blue-700: #1f93b8;
+  --ramp-blue-800: #0f7194;
+  --ramp-blue-900: #0b4a68;
+  --ramp-blue-1000: #072f47;
+
+  /* Payload components that use the purple ramp follow this project's cyan accent. */
+  --ramp-purple-100: #eef7fb;
+  --ramp-purple-200: var(--ramp-blue-200);
+  --ramp-purple-300: var(--ramp-blue-300);
+  --ramp-purple-400: var(--ramp-blue-400);
+  --ramp-purple-500: var(--ramp-blue-500);
+  --ramp-purple-600: var(--ramp-blue-600);
+  --ramp-purple-700: var(--ramp-blue-700);
+  --ramp-purple-800: var(--ramp-blue-800);
+  --ramp-purple-900: var(--ramp-blue-900);
+  --ramp-purple-1000: var(--ramp-blue-1000);
+
+  /* 3. Light-mode surfaces */
+  --color-bg: #f5f8fb;
+  --color-bg-elevated: #f5f8fb;
+  --color-bg-hover: #e9f0f6;
+  --color-bg-pressed: #dde7f0;
+  --color-bg-secondary: #eef4f9;
+  --color-bg-secondary-hover: #e4edf5;
+  --color-bg-secondary-pressed: #d8e3ee;
+  --color-bg-tertiary: #e4edf5;
+  --color-bg-brand-tertiary: var(--ramp-blue-200);
+  --color-bg-brand-tertiary-hover: var(--ramp-blue-300);
+  --color-bg-component-tertiary: var(--ramp-blue-200);
+  --color-bg-component-tertiary-hover: var(--ramp-blue-300);
+  --color-bg-selected: var(--ramp-blue-200);
+  --color-bg-selected-hover: var(--ramp-blue-300);
+  --color-bg-selected-pressed: var(--ramp-blue-400);
+  --special-bg-transparent: rgb(245 248 251 / 75%);
+
+  /* 4. Light-mode foregrounds */
+  --color-text-brand: var(--ramp-blue-900);
+  --color-text-brand-secondary: var(--ramp-blue-900);
+  --color-text-onbrand: var(--ramp-white-1000);
+  --color-text-onbrand-secondary: var(--ramp-white-1000);
+  --color-text-component: var(--ramp-blue-800);
+  --color-text-component-pressed: var(--ramp-blue-900);
+  --color-text-oncomponent: var(--ramp-white-1000);
+  --color-text-selected: var(--ramp-blue-900);
+  --color-text-onselected-strong: var(--ramp-white-1000);
+  --color-icon-brand: var(--ramp-blue-900);
+  --color-icon-onbrand: var(--ramp-white-1000);
+  --color-icon-onbrand-secondary: var(--ramp-white-1000);
+  --color-icon-component: var(--ramp-blue-800);
+  --color-icon-component-pressed: var(--ramp-blue-900);
+  --color-icon-oncomponent: var(--ramp-white-1000);
+  --color-icon-selected: var(--ramp-blue-900);
+  --color-icon-onselected-strong: var(--ramp-white-1000);
+  --color-border-onbrand-strong: var(--ramp-white-1000);
+}
+
+/* 5. Dark-mode surfaces and foregrounds — deep Konnect navy */
+html[data-theme='dark'],
+html [data-theme='dark'] {
+  --color-bg: #0b1826;
+  --color-bg-elevated: #0e2033;
+  --color-bg-hover: #14293f;
+  --color-bg-pressed: #1a3450;
+  --color-bg-secondary: #12263c;
+  --color-bg-secondary-hover: #1a3049;
+  --color-bg-secondary-pressed: #24405c;
+  --color-bg-tertiary: #1a3049;
+  --color-bg-brand-tertiary: #14314a;
+  --color-bg-brand-tertiary-hover: #1b4a68;
+  --color-bg-component-tertiary: #14314a;
+  --color-bg-component-tertiary-hover: #1b4a68;
+  --color-bg-selected: #1a3a55;
+  --color-bg-selected-hover: #245070;
+  --color-bg-selected-pressed: #2e628c;
+  --special-bg-transparent: rgb(11 24 38 / 78%);
+
+  --color-text-brand: var(--ramp-blue-400);
+  --color-text-brand-secondary: var(--ramp-blue-400);
+  --color-text-onbrand: var(--ramp-white-1000);
+  --color-text-onbrand-secondary: var(--ramp-white-1000);
+  --color-text-component: var(--ramp-blue-400);
+  --color-text-component-pressed: var(--ramp-blue-300);
+  --color-text-oncomponent: var(--ramp-white-1000);
+  --color-text-selected: var(--ramp-blue-400);
+  --color-text-onselected-strong: var(--ramp-white-1000);
+  --color-icon-brand: var(--ramp-blue-400);
+  --color-icon-onbrand: var(--ramp-white-1000);
+  --color-icon-onbrand-secondary: var(--ramp-white-1000);
+  --color-icon-component: var(--ramp-blue-400);
+  --color-icon-component-pressed: var(--ramp-blue-300);
+  --color-icon-oncomponent: var(--ramp-white-1000);
+  --color-icon-selected: var(--ramp-blue-400);
+  --color-icon-onselected-strong: var(--ramp-white-1000);
+  --color-border-selected: var(--ramp-blue-500);
+  --color-border-selected-strong: var(--ramp-blue-400);
+  --color-border-onbrand-strong: var(--ramp-white-1000);
+}
+
+/* 6. Optional decorative treatments */
+html[data-theme='light'] body {
+  background:
+    radial-gradient(circle at 78% 4%, rgb(77 193 223 / 10%), transparent 24rem), var(--color-bg);
+}
+
+html[data-theme='dark'] body {
+  background:
+    radial-gradient(circle at 78% 4%, rgb(77 193 223 / 7%), transparent 24rem), var(--color-bg);
+}
+
+html ::selection {
+  background: var(--color-bg-brand-tertiary);
+  color: var(--color-text);
+}

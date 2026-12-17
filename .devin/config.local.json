@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(Get-NetTCPConnection)",
+      "Exec(pnpm)",
+      "Exec(grep)",
+      "Exec(cat)",
+      "Exec(find)",
+      "Exec(node)",
+      "Exec(git remote)"
+    ]
+  }
+}
