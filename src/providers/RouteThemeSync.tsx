@@ -11,9 +11,7 @@ const LIGHT_ONLY_PREFIXES = ['/blog']
 
 const resolveTheme = () => {
   const preference = window.localStorage.getItem(themeLocalStorageKey)
-  if (preference === 'light' || preference === 'dark') return preference
-  if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'
-  return defaultTheme
+  return preference === 'light' || preference === 'dark' ? preference : defaultTheme
 }
 
 export const RouteThemeSync: React.FC = () => {
