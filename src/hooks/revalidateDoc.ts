@@ -16,6 +16,9 @@ export const createRevalidateHooks = (collection: string, basePath: string) => {
 
         revalidatePath(path)
         revalidatePath(basePath)
+        // Collections render inside page blocks on arbitrary pages, so the
+        // whole site must be invalidated for changes to appear.
+        revalidatePath('/', 'layout')
         revalidateTag(`${collection}-sitemap`, 'max')
       }
 
@@ -26,6 +29,7 @@ export const createRevalidateHooks = (collection: string, basePath: string) => {
 
         revalidatePath(oldPath)
         revalidatePath(basePath)
+        revalidatePath('/', 'layout')
         revalidateTag(`${collection}-sitemap`, 'max')
       }
     }
@@ -40,6 +44,7 @@ export const createRevalidateHooks = (collection: string, basePath: string) => {
 
       revalidatePath(path)
       revalidatePath(basePath)
+      revalidatePath('/', 'layout')
       revalidateTag(`${collection}-sitemap`, 'max')
     }
 

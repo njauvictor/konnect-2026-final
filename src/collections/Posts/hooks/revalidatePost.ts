@@ -17,6 +17,9 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = ({
 
       revalidatePath(path)
       revalidatePath('/posts')
+      // Posts also render inside page blocks (archives, related posts), so
+      // the whole site must be invalidated for changes to appear.
+      revalidatePath('/', 'layout')
       revalidateTag('posts-sitemap', 'max')
     }
 
@@ -28,6 +31,7 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = ({
 
       revalidatePath(oldPath)
       revalidatePath('/posts')
+      revalidatePath('/', 'layout')
       revalidateTag('posts-sitemap', 'max')
     }
   }
@@ -40,6 +44,7 @@ export const revalidateDelete: CollectionAfterDeleteHook<Post> = ({ doc, req: { 
 
     revalidatePath(path)
     revalidatePath('/posts')
+    revalidatePath('/', 'layout')
     revalidateTag('posts-sitemap', 'max')
   }
 
