@@ -71,10 +71,7 @@ export async function Footer({ brandTheme }: { brandTheme: BrandTheme }) {
     const newsletterFormId = newsletterForms[0]?.id ?? null
 
     const email = footerData?.contactEmail || CONTACT.email
-    const phone = footerData?.contactPhone || CONTACT.phoneDisplay
-    const phoneTel = footerData?.contactPhone
-      ? `tel:${footerData.contactPhone.replace(/\s/g, '')}`
-      : CONTACT.phoneTel
+    const phones = CONTACT.phones
     const address = footerData?.address || CONTACT.address
     const description =
       footerData?.description ||
@@ -117,12 +114,14 @@ export async function Footer({ brandTheme }: { brandTheme: BrandTheme }) {
                     {email}
                   </a>
                 </li>
-                <li>
-                  <a className="flex items-center gap-2.5 text-white/60 transition-colors hover:text-[#4DC1DF]" href={phoneTel}>
-                    <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-[#4DC1DF]" />
-                    {phone}
-                  </a>
-                </li>
+                {phones.map(({ display, tel }) => (
+                  <li key={tel}>
+                    <a className="flex items-center gap-2.5 text-white/60 transition-colors hover:text-[#4DC1DF]" href={`tel:${tel}`}>
+                      <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-[#4DC1DF]" />
+                      {display}
+                    </a>
+                  </li>
+                ))}
                 <li className="flex items-center gap-2.5 text-white/60">
                   <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-[#4DC1DF]" />
                   {address}

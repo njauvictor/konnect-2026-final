@@ -3,7 +3,7 @@ import { useHeaderTheme } from '@/providers/HeaderTheme'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
-import { Facebook, Instagram, Mail, MapPin, MenuIcon, Phone, XIcon } from 'lucide-react'
+import { Facebook, Instagram, Mail, MapPin, MenuIcon, Phone, XIcon, type LucideIcon } from 'lucide-react'
 
 import type { Header } from '@/payload-types'
 import type { BrandTheme } from '@/brandThemes'
@@ -30,9 +30,10 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
   </svg>
 )
 
-const marqueeItems = [
+const marqueeItems: { href?: string; icon: LucideIcon | null; text: string }[] = [
   { icon: MapPin, text: 'Ruaraka Close, Opposite Dog Section Main Gate, Nakuru' },
-  { icon: Phone, text: '0730-988-111' },
+  { icon: Phone, text: '0730-988-111', href: 'tel:+254730988111' },
+  { icon: Phone, text: '0709-665-810', href: 'tel:+254709665810' },
   { icon: Mail, text: 'cservice@konnected.co.ke' },
   { icon: null, text: 'Premium Fibre Internet' },
   { icon: null, text: 'Fast & Reliable Connectivity' },
@@ -70,7 +71,6 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ brandTheme, data }) 
   /* Konnect header is always light — ignore hero-driven theme switching */
   useEffect(() => {
     setTheme('light')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   if (brandTheme === 'konnect') {
@@ -135,10 +135,20 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ brandTheme, data }) 
           <div className="konnect-header__marquee-track">
             {[0, 1].map((copy) => (
               <React.Fragment key={copy}>
-                {marqueeItems.map(({ icon: Icon, text }, index) => (
+                {marqueeItems.map(({ icon: Icon, text, href }, index) => (
                   <span className="konnect-header__marquee-item" key={`${copy}-${index}`}>
-                    {Icon ? <Icon aria-hidden="true" /> : <span className="konnect-header__marquee-dot" />}
-                    {text}
+                    {Icon ? (
+                      <Icon aria-hidden="true" />
+                    ) : (
+                      <span className="konnect-header__marquee-dot" />
+                    )}
+                    {href ? (
+                      <a className="hover:underline" href={href}>
+                        {text}
+                      </a>
+                    ) : (
+                      text
+                    )}
                   </span>
                 ))}
               </React.Fragment>
@@ -152,11 +162,17 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ brandTheme, data }) 
               {navItems.map((item, index) => (
                 <HeaderNavItem item={item} key={index} mobile />
               ))}
-              <Link className="konnect-header__book-btn konnect-header__book-btn--mobile" href="/book-a-package">
+              <Link
+                className="konnect-header__book-btn konnect-header__book-btn--mobile"
+                href="/book-a-package"
+              >
                 Book a Package
               </Link>
             </nav>
-            <div aria-label="Social links" className="konnect-header__social konnect-header__social--mobile">
+            <div
+              aria-label="Social links"
+              className="konnect-header__social konnect-header__social--mobile"
+            >
               {socialLinks.map(({ color, href, icon: Icon, label }) => (
                 <a
                   aria-label={label}
