@@ -78,7 +78,7 @@ export const FloatingContact: React.FC = () => {
                 target="_blank"
               >
                 <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
-                <span className="flex-1">WhatsApp {CONTACT.phones[0].display}</span>
+                <span className="flex-1">WhatsApp {CONTACT.whatsappBase.display}</span>
               </a>
             </li>
           </ul>
