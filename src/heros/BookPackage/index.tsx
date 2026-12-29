@@ -203,7 +203,7 @@ export const BookPackageHero = async ({ links, richText }: Partial<Page['hero']>
           <div className="relative rounded-3xl border border-white/60 bg-white/90 p-6 shadow-2xl backdrop-blur-md dark:border-white/10 dark:bg-[#0d1f38]/90 md:p-8">
             <div className="mb-6">
               <h2 className="text-3xl font-extrabold text-primary dark:text-white">
-                Book your <span className="text-accent bg-primary px-1 rounded-md">package</span>
+                Request <span className="text-accent bg-primary px-1 rounded-md">Installation</span>
               </h2>
               <p className="mt-2 text-sm text-[#5b6b80] dark:text-white/60">
                 Fill this in — it takes less than a minute.
