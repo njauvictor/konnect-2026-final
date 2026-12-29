@@ -11,7 +11,7 @@ import React from 'react'
 import PageClient from './page.client'
 
 export const dynamic = 'force-static'
-export const revalidate = 600
+export const revalidate = 60
 
 export default async function Page() {
   const payload = await getPayload({ config: configPromise })

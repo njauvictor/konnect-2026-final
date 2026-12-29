@@ -27,5 +27,6 @@ async function getDocument(collection: Collection, slug: string, depth = 0) {
  */
 export const getCachedDocument = (collection: Collection, slug: string) =>
   unstable_cache(async () => getDocument(collection, slug), [collection, slug], {
+    revalidate: 60,
     tags: [`${collection}_${slug}`],
   })

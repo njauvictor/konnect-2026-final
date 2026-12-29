@@ -22,5 +22,6 @@ export async function getRedirects(depth = 1) {
  */
 export const getCachedRedirects = () =>
   unstable_cache(async () => getRedirects(), ['redirects'], {
+    revalidate: 60,
     tags: ['redirects'],
   })

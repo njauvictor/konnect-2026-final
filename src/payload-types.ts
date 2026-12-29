@@ -3665,7 +3665,7 @@ export interface Organization {
   email?: string | null;
   phone?: string | null;
   /**
-   * WhatsApp number in international format, e.g. 254730988111.
+   * WhatsApp number in international format, e.g. 254708188188.
    */
   whatsapp?: string | null;
   /**

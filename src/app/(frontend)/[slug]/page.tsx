@@ -16,6 +16,8 @@ import { brandThemes, defaultBrandTheme, isBrandTheme } from '@/brandThemes'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import type { ThemeHeroImage } from '@/BrandTheme/types'
 
+export const revalidate = 60
+
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
   const pages = await payload.find({

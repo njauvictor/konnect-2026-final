@@ -20,7 +20,7 @@ export const seedOrganization = async ({
         'Konnect Data Networks is Nakuru’s trusted fibre and wireless internet service provider, keeping homes, businesses, schools, and institutions connected with fast, reliable internet.',
       email: CONTACT.email,
       phone: CONTACT.phoneDisplay,
-      whatsapp: CONTACT.phoneIntl,
+      whatsapp: CONTACT.whatsappIntl,
       website: 'https://www.konnected.co.ke',
       address: CONTACT.address,
       workingHours: 'Mon–Sat, 8:00 AM – 6:00 PM',

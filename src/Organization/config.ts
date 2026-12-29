@@ -118,7 +118,7 @@ export const Organization: GlobalConfig = {
               name: 'whatsapp',
               type: 'text',
               admin: {
-                description: 'WhatsApp number in international format, e.g. 254730988111.',
+                description: 'WhatsApp number in international format, e.g. 254708188188.',
               },
               label: 'WhatsApp',
             },

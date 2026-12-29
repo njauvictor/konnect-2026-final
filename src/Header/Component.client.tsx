@@ -10,6 +10,7 @@ import type { BrandTheme } from '@/brandThemes'
 
 import { Logo } from '@/components/Logo/Logo'
 import { KonnectWordmark } from '@/components/KonnectWordmark'
+import { CONTACT } from '@/utilities/contact'
 import { HeaderNav } from './Nav'
 import { HeaderNavItem } from './NavItem'
 
@@ -43,7 +44,7 @@ const marqueeItems: { href?: string; icon: LucideIcon | null; text: string }[] =
 const socialLinks = [
   { color: '#1877F2', href: '#', icon: Facebook, label: 'Facebook' },
   { color: '#E4405F', href: '#', icon: Instagram, label: 'Instagram' },
-  { color: '#25D366', href: 'https://wa.me/254730988111', icon: WhatsAppIcon, label: 'WhatsApp' },
+  { color: '#25D366', href: CONTACT.whatsappBase, icon: WhatsAppIcon, label: 'WhatsApp' },
   { color: '#EA4335', href: 'mailto:cservice@konnected.co.ke', icon: Mail, label: 'Email' },
 ] as const
 
